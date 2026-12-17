@@ -11,6 +11,12 @@ jobs:
     name: Build and Lint Verification
     runs-on: ubuntu-latest
 
+    # The repo is an npm workspace: the single lockfile lives at the repo
+    # root (package-lock.json) and the root scripts delegate to the portal
+    # workspace. All npm commands run at the root — do NOT set a
+    # working-directory of portal/: npm resolves the workspace to the root
+    # and requires the lockfile there, so `npm ci` inside portal/ fails
+    # with EUSAGE even with a valid portal/package-lock.json.
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7

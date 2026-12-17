@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: '22' }
       - name: Audit production and dev dependencies
+        # Runs at the repo root: the single lockfile lives there
+        # (package-lock.json); npm audit resolves the workspace from it.
         run: npm audit --audit-level=high
 
   # -------- Secret Scanning: documents repo-level enablement --------
