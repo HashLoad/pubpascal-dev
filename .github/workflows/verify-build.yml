@@ -11,6 +11,12 @@ jobs:
     name: Build and Lint Verification
     runs-on: ubuntu-latest
 
+    # The app lives in portal/ (package.json + package-lock.json); the repo
+    # root only declares the npm workspace. All npm commands run there.
+    defaults:
+      run:
+        working-directory: portal
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -20,6 +26,8 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+          # No lockfile at the repo root — it lives in portal/.
+          cache-dependency-path: portal/package-lock.json
 
       - name: Install Dependencies
         run: npm ci

@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: '22' }
       - name: Audit production and dev dependencies
+        # The lockfile lives in portal/, not at the repo root.
+        working-directory: portal
         run: npm audit --audit-level=high
 
   # -------- Secret Scanning: documents repo-level enablement --------
